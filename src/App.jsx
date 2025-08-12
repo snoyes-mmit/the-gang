@@ -449,16 +449,52 @@ export default function App() {
             </a>
             <div className="dropdown-menu">
               <a href="#" 
-                 className={`dropdown-item ${currentPage === 'manage-exclusions' ? 'active' : ''}`}
-                 onClick={() => setCurrentPage('manage-exclusions')}>
-                <i className="fas fa-ban"></i>
-                <span>Manage Exclusions</span>
+                 className={`dropdown-item ${currentPage === 'create-edit-project' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('create-edit-project')}>
+                <i className="fas fa-project-diagram"></i>
+                <span>Create/edit a project</span>
               </a>
               <a href="#" 
-                 className={`dropdown-item ${currentPage === 'settings' ? 'active' : ''}`}
-                 onClick={() => setCurrentPage('settings')}>
-                <i className="fas fa-cog"></i>
-                <span>Settings</span>
+                 className={`dropdown-item ${currentPage === 'create-cards' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('create-cards')}>
+                <i className="fas fa-id-card"></i>
+                <span>Create Cards</span>
+              </a>
+              <a href="#" 
+                 className={`dropdown-item ${currentPage === 'browse-storefront' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('browse-storefront')}>
+                <i className="fas fa-store"></i>
+                <span>Browse the storefront</span>
+              </a>
+              <a href="#" 
+                 className={`dropdown-item ${currentPage === 'order-history' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('order-history')}>
+                <i className="fas fa-history"></i>
+                <span>View my order history</span>
+              </a>
+              <a href="#" 
+                 className={`dropdown-item ${currentPage === 'shipping-address' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('shipping-address')}>
+                <i className="fas fa-shipping-fast"></i>
+                <span>Maintain Shipping Address</span>
+              </a>
+              <a href="#" 
+                 className={`dropdown-item ${currentPage === 'manage-statement' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('manage-statement')}>
+                <i className="fas fa-file-invoice"></i>
+                <span>Manage Statement</span>
+              </a>
+              <a href="#" 
+                 className={`dropdown-item ${currentPage === 'client-settings' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('client-settings')}>
+                <i className="fas fa-user-cog"></i>
+                <span>Client Settings</span>
+              </a>
+              <a href="#" 
+                 className={`dropdown-item ${currentPage === 'multi-product-cf-tool' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('multi-product-cf-tool')}>
+                <i className="fas fa-tools"></i>
+                <span>Build multi-product CF Tool</span>
               </a>
             </div>
           </div>
