@@ -1,17 +1,17 @@
 
 :root {
     --primary-color: #1D252C;
-    --primary-hover: #0F1419;
-    --secondary-color: #6B7280;
+    --primary-hover: #FFE65F;
+    --secondary-color: #1D252C;
     --success-color: #10B981;
     --error-color: #EF4444;
     --warning-color: #FFE65F;
     --accent-color: #FFE65F;
-    --background-color: #F2F2F2;
+    --background-color: #FFFFFF;
     --surface-color: #FFFFFF;
-    --border-color: #DCDCDC;
+    --border-color: #1D252C;
     --text-primary: #1D252C;
-    --text-secondary: #6B7280;
+    --text-secondary: #1D252C;
     --sidebar-width: 240px;
     --header-height: 64px;
     --border-radius: 8px;
@@ -60,7 +60,7 @@ body {
     gap: 8px;
     font-size: 18px;
     font-weight: 600;
-    color: var(--accent-color);
+    color: var(--text-primary);
 }
 
 .logo i {
@@ -91,7 +91,7 @@ body {
 }
 
 .menu-item:hover:not(.welcome) {
-    color: var(--primary-color);
+    color: var(--accent-color);
 }
 
 .menu-item.welcome {
@@ -139,11 +139,11 @@ body {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: var(--accent-color);
+    background: var(--primary-color);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--primary-color);
+    color: var(--accent-color);
     font-size: 12px;
     font-weight: 600;
 }
@@ -219,14 +219,14 @@ body {
 }
 
 .nav-item:hover {
-    background-color: var(--background-color);
-    color: var(--text-primary);
+    background-color: var(--accent-color);
+    color: var(--primary-color);
 }
 
 .nav-item.active {
-    background-color: var(--primary-color);
-    color: white;
-    border-right-color: var(--primary-hover);
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border-right-color: var(--primary-color);
 }
 
 .nav-item i {
@@ -373,7 +373,8 @@ body {
 }
 
 .btn-primary:hover {
-    background: var(--primary-hover);
+    background: var(--accent-color);
+    color: var(--primary-color);
 }
 
 .btn-secondary {
@@ -383,7 +384,8 @@ body {
 }
 
 .btn-secondary:hover {
-    background: var(--background-color);
+    background: var(--accent-color);
+    color: var(--primary-color);
 }
 
 .btn-remove {
@@ -571,16 +573,16 @@ body {
 }
 
 .data-table th {
-    background: var(--background-color);
+    background: var(--accent-color);
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--primary-color);
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
 .data-table tbody tr:hover {
-    background: var(--background-color);
+    background: var(--accent-color);
 }
 
 .empty-state {
