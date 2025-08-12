@@ -439,19 +439,34 @@ export default function App() {
              className={`nav-item ${currentPage === 'clients' ? 'active' : ''}`}
              onClick={() => setCurrentPage('clients')}>
             <i className="fas fa-users"></i>
-            <span>Clients</span>
+            <span>Client</span>
           </a>
+          <div className="nav-dropdown">
+            <a href="#" className="nav-item dropdown-toggle">
+              <i className="fas fa-question-circle"></i>
+              <span>What would you like to do</span>
+              <i className="fas fa-chevron-down dropdown-arrow"></i>
+            </a>
+            <div className="dropdown-menu">
+              <a href="#" 
+                 className={`dropdown-item ${currentPage === 'manage-exclusions' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('manage-exclusions')}>
+                <i className="fas fa-ban"></i>
+                <span>Manage Exclusions</span>
+              </a>
+              <a href="#" 
+                 className={`dropdown-item ${currentPage === 'settings' ? 'active' : ''}`}
+                 onClick={() => setCurrentPage('settings')}>
+                <i className="fas fa-cog"></i>
+                <span>Settings</span>
+              </a>
+            </div>
+          </div>
           <a href="#" 
-             className={`nav-item ${currentPage === 'manage-exclusions' ? 'active' : ''}`}
-             onClick={() => setCurrentPage('manage-exclusions')}>
-            <i className="fas fa-ban"></i>
-            <span>Manage Exclusions</span>
-          </a>
-          <a href="#" 
-             className={`nav-item ${currentPage === 'settings' ? 'active' : ''}`}
-             onClick={() => setCurrentPage('settings')}>
-            <i className="fas fa-cog"></i>
-            <span>Settings</span>
+             className={`nav-item ${currentPage === 'project-type' ? 'active' : ''}`}
+             onClick={() => setCurrentPage('project-type')}>
+            <i className="fas fa-folder-open"></i>
+            <span>Project Type</span>
           </a>
         </nav>
       </div>
