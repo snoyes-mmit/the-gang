@@ -315,7 +315,7 @@ export default function App() {
   };
 
   const stepPageMap = {
-    'amazon-health': 'clients',
+    'clients': 'clients',
     'api-credentials': 'api-credentials',
     'manage-exclusions': 'manage-exclusions',
     'settings': 'settings',
@@ -512,7 +512,7 @@ export default function App() {
         {/* Workflow Navigation */}
         <div className="workflow-nav">
           {[
-            { key: 'amazon-health', label: 'Client' },
+            { key: 'clients', label: 'Client' },
             { key: 'api-credentials', label: 'API Credentials' },
             { key: 'manage-exclusions', label: 'Manage Exclusions' },
             { key: 'settings', label: 'Settings' },
