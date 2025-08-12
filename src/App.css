@@ -72,6 +72,41 @@ body {
     gap: 16px;
 }
 
+/* Header Menu */
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 16px;
+    font-size: 14px;
+}
+
+.menu-item {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.menu-item:hover:not(.welcome) {
+    color: var(--primary-color);
+}
+
+.menu-item.welcome {
+    color: var(--text-secondary);
+    cursor: default;
+}
+
+.menu-item.logout:hover {
+    color: #ef4444;
+}
+
+.menu-divider {
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
 .notification-bell {
     position: relative;
     padding: 8px;

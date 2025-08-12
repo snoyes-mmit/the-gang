@@ -414,18 +414,20 @@ export default function App() {
         </div>
         
         <div className="header-right">
+          <div className="header-menu">
+            <span className="menu-item welcome">Welcome, John Doe</span>
+            <span className="menu-divider">|</span>
+            <a href="#" className="menu-item" onClick={(e) => { e.preventDefault(); showToast('Modules section coming soon', 'info'); }}>Modules</a>
+            <span className="menu-divider">|</span>
+            <a href="#" className="menu-item" onClick={(e) => { e.preventDefault(); showToast('Preferences section coming soon', 'info'); }}>Preferences</a>
+            <span className="menu-divider">|</span>
+            <a href="#" className="menu-item" onClick={(e) => { e.preventDefault(); showToast('Help section coming soon', 'info'); }}>Help</a>
+            <span className="menu-divider">|</span>
+            <a href="#" className="menu-item logout" onClick={(e) => { e.preventDefault(); showToast('Logout functionality coming soon', 'info'); }}>Logout</a>
+          </div>
+          
           <div className="notification-bell">
             <i className="fas fa-bell"></i>
-          </div>
-          <div className="user-profile">
-            <div className="user-avatar">JD</div>
-            <span className="user-name">John Doe</span>
-            <i className="fas fa-chevron-down"></i>
-            <div className="profile-dropdown">
-              <a href="#"><i className="fas fa-user"></i> Profile</a>
-              <a href="#"><i className="fas fa-cog"></i> Settings</a>
-              <a href="#"><i className="fas fa-sign-out-alt"></i> Logout</a>
-            </div>
           </div>
         </div>
       </header>
