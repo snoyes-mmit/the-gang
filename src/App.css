@@ -1,22 +1,22 @@
 
 :root {
-    --primary-color: #1D252C;
-    --primary-hover: #FFE65F;
-    --secondary-color: #1D252C;
-    --success-color: #10B981;
-    --error-color: #EF4444;
-    --warning-color: #FFE65F;
-    --accent-color: #FFE65F;
-    --background-color: #FFFFFF;
-    --surface-color: #FFFFFF;
-    --border-color: #1D252C;
-    --text-primary: #1D252C;
-    --text-secondary: #1D252C;
+    --primary-color: #F4D03F;
+    --primary-hover: #F7DC6F;
+    --secondary-color: #2C3E50;
+    --success-color: #27AE60;
+    --error-color: #E74C3C;
+    --warning-color: #F39C12;
+    --accent-color: #F4D03F;
+    --background-color: #2C3E50;
+    --surface-color: #34495E;
+    --border-color: #566573;
+    --text-primary: #FFFFFF;
+    --text-secondary: #BDC3C7;
     --sidebar-width: 240px;
     --header-height: 64px;
     --border-radius: 8px;
-    --shadow: 0 1px 3px 0 rgba(29, 37, 44, 0.1), 0 1px 2px 0 rgba(29, 37, 44, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(29, 37, 44, 0.1), 0 4px 6px -2px rgba(29, 37, 44, 0.05);
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
 }
 
 * {
@@ -220,13 +220,13 @@ body {
 
 .nav-item:hover {
     background-color: var(--accent-color);
-    color: var(--primary-color);
+    color: var(--background-color);
 }
 
 .nav-item.active {
     background-color: var(--accent-color);
-    color: var(--primary-color);
-    border-right-color: var(--primary-color);
+    color: var(--background-color);
+    border-right-color: var(--accent-color);
 }
 
 .nav-item i {
@@ -291,13 +291,13 @@ body {
 
 .dropdown-item:hover {
     background-color: var(--accent-color);
-    color: var(--primary-color);
+    color: var(--background-color);
 }
 
 .dropdown-item.active {
     background-color: var(--accent-color);
-    color: var(--primary-color);
-    border-right-color: var(--primary-color);
+    color: var(--background-color);
+    border-right-color: var(--accent-color);
 }
 
 .dropdown-item i {
@@ -351,7 +351,8 @@ body {
 }
 
 .workflow-step:hover {
-    background: var(--primary-hover);
+    background: var(--accent-color);
+    color: var(--background-color);
 }
 
 /* Page Content */
@@ -439,13 +440,14 @@ body {
 }
 
 .btn-primary {
-    background: var(--primary-color);
-    color: white;
+    background: var(--accent-color);
+    color: var(--background-color);
+    font-weight: 600;
 }
 
 .btn-primary:hover {
-    background: var(--accent-color);
-    color: var(--primary-color);
+    background: var(--primary-hover);
+    color: var(--background-color);
 }
 
 .btn-secondary {
@@ -646,14 +648,14 @@ body {
 .data-table th {
     background: var(--accent-color);
     font-weight: 600;
-    color: var(--primary-color);
+    color: var(--background-color);
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
 .data-table tbody tr:hover {
-    background: var(--accent-color);
+    background: rgba(244, 208, 63, 0.1);
 }
 
 .empty-state {
