@@ -527,24 +527,70 @@ export default function App() {
 
       {/* Main Content */}
       <main className="main-content">
-        {/* Workflow Navigation */}
-        <div className="workflow-nav">
-          {[
-            { key: 'clients', label: 'Client' },
-            { key: 'api-credentials', label: 'API Credentials' },
-            { key: 'manage-exclusions', label: 'Manage Exclusions' },
-            { key: 'settings', label: 'Settings' },
-            { key: 'icons', label: 'Icons' },
-            { key: 'claims-drug-groups', label: 'Claims Drug Groups' },
-            { key: 'statuses', label: 'Statuses' },
-            { key: 'enriched-data', label: 'Enriched Data' }
-          ].map(step => (
-            <div key={step.key}
-                 className={`workflow-step ${currentWorkflowStep === step.key ? 'active' : ''}`}
-                 onClick={() => handleWorkflowStep(step.key)}>
-              <span>{step.label}</span>
+        {/* Progress Bar Navigation */}
+        <div className="progress-nav">
+          <div className="progress-header">
+            <h3>Setup Progress</h3>
+            <span className="progress-percentage">
+              {Math.round(((Object.keys({
+                'clients': 1, 'api-credentials': 2, 'manage-exclusions': 3, 'settings': 4,
+                'icons': 5, 'claims-drug-groups': 6, 'statuses': 7, 'enriched-data': 8
+              }).indexOf(currentWorkflowStep) + 1) / 8) * 100)}%
+            </span>
+          </div>
+          
+          <div className="progress-bar-container">
+            <div className="progress-bar">
+              <div 
+                className="progress-fill" 
+                style={{ 
+                  width: `${((Object.keys({
+                    'clients': 1, 'api-credentials': 2, 'manage-exclusions': 3, 'settings': 4,
+                    'icons': 5, 'claims-drug-groups': 6, 'statuses': 7, 'enriched-data': 8
+                  }).indexOf(currentWorkflowStep) + 1) / 8) * 100}%` 
+                }}
+              />
             </div>
-          ))}
+          </div>
+          
+          <div className="progress-steps">
+            {[
+              { key: 'clients', label: 'Client', step: 1 },
+              { key: 'api-credentials', label: 'API Credentials', step: 2 },
+              { key: 'manage-exclusions', label: 'Manage Exclusions', step: 3 },
+              { key: 'settings', label: 'Settings', step: 4 },
+              { key: 'icons', label: 'Icons', step: 5 },
+              { key: 'claims-drug-groups', label: 'Claims Drug Groups', step: 6 },
+              { key: 'statuses', label: 'Statuses', step: 7 },
+              { key: 'enriched-data', label: 'Enriched Data', step: 8 }
+            ].map((step, index) => {
+              const stepIndex = Object.keys({
+                'clients': 1, 'api-credentials': 2, 'manage-exclusions': 3, 'settings': 4,
+                'icons': 5, 'claims-drug-groups': 6, 'statuses': 7, 'enriched-data': 8
+              }).indexOf(currentWorkflowStep);
+              const isCompleted = index < stepIndex;
+              const isActive = step.key === currentWorkflowStep;
+              
+              return (
+                <div key={step.key} className="progress-step-container">
+                  <div 
+                    className={`progress-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}
+                    onClick={() => handleWorkflowStep(step.key)}
+                  >
+                    <div className="step-circle">
+                      {isCompleted ? (
+                        <i className="fas fa-check"></i>
+                      ) : (
+                        <span className="step-number">{step.step}</span>
+                      )}
+                    </div>
+                    {index < 7 && <div className="step-connector" />}
+                  </div>
+                  <div className="step-label">{step.label}</div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Page Content */}
