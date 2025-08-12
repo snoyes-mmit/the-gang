@@ -452,6 +452,9 @@ export default function App() {
 
       {/* Sidebar */}
       <div className="sidebar">
+        <div className="sidebar-logo">
+          <img src="/mmit-logo.png" alt="MMIT - a norstella company" className="logo-image" />
+        </div>
         <nav className="sidebar-nav">
           <a href="#" 
              className={`nav-item ${currentPage === 'clients' ? 'active' : ''}`}

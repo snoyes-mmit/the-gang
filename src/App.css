@@ -260,13 +260,27 @@ body {
     height: calc(100vh - var(--header-height));
     background: var(--surface-color);
     border-right: 1px solid var(--border-color);
-    padding: 24px 0;
+    padding: 0;
     z-index: 900;
+}
+
+.sidebar-logo {
+    padding: 24px 16px 16px 16px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+}
+
+.logo-image {
+    width: 100%;
+    height: auto;
+    max-width: 200px;
+    display: block;
 }
 
 .sidebar-nav {
     display: flex;
     flex-direction: column;
+    padding-top: 8px;
 }
 
 .nav-item {
