@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles/main.css" rel="stylesheet">
+    <link href="styles/components.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>CRM Pro</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="notification-bell">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <span class="user-name">John Doe</span>
+                <i class="fas fa-chevron-down"></i>
+                <div class="profile-dropdown">
+                    <a href="#"><i class="fas fa-user"></i> Profile</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item" data-page="clients">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="#" class="nav-item" data-page="exclusions">
+                <i class="fas fa-ban"></i>
+                <span>Manage Exclusions</span>
+            </a>
+            <a href="#" class="nav-item active" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Workflow Navigation -->
+        <div class="workflow-nav">
+            <div class="workflow-step" data-step="amazon-health">
+                <span>Client</span>
+            </div>
+            <div class="workflow-step" data-step="api-credentials">
+                <span>API Credentials</span>
+            </div>
+            <div class="workflow-step" data-step="manage-exclusions">
+                <span>Manage Exclusions</span>
+            </div>
+            <div class="workflow-step active" data-step="settings">
+                <span>Settings</span>
+            </div>
+            <div class="workflow-step" data-step="icons">
+                <span>Icons</span>
+            </div>
+            <div class="workflow-step" data-step="claims-drug-groups">
+                <span>Claims Drug Groups</span>
+            </div>
+            <div class="workflow-step" data-step="statuses">
+                <span>Statuses</span>
+            </div>
+            <div class="workflow-step" data-step="enriched-data">
+                <span>Enriched Data</span>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <!-- Clients Page -->
+            <div id="clients-page" class="page">
+                <div class="page-header">
+                    <h1>Client Management</h1>
+                    <p>Manage your client database</p>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Search clients..." id="client-search">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="client-list" id="client-list">
+                    <!-- Clients will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- API Credentials Page -->
+            <div id="api-credentials-page" class="page">
+                <div class="page-header">
+                    <h1>CoverageFinder Credentials</h1>
+                    <p>Configure your API access credentials</p>
+                </div>
+
+                <form class="credentials-form">
+                    <div class="form-group">
+                        <label for="api-username">API User Name:</label>
+                        <input type="text" id="api-username" name="api-username">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="api-password">API Password:</label>
+                        <input type="password" id="api-password" name="api-password">
+                    </div>
+
+                    <div class="error-message" id="credentials-error">
+                        API credentials are not provided.
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </form>
+            </div>
+
+            <!-- Manage Exclusions Page -->
+            <div id="manage-exclusions-page" class="page">
+                <div class="page-header">
+                    <h1>Manage Client Exclusions</h1>
+                    <p>Configure client exclusion settings</p>
+                </div>
+
+                <form class="exclusions-form">
+                    <div class="form-group">
+                        <label for="exclusion-type">Client Exclusion Type:</label>
+                        <select id="exclusion-type" name="exclusion-type">
+                            <option value="">Select an Exclusion Type...</option>
+                            <option value="geographic">Geographic</option>
+                            <option value="demographic">Demographic</option>
+                            <option value="behavioral">Behavioral</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="client-exclusions">Client Exclusions:</label>
+                        <textarea id="client-exclusions" name="client-exclusions" rows="10"></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page active">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <p>Configure your CRM system and integrations</p>
+                </div>
+
+                <div class="settings-tabs">
+                    <button class="tab-btn active" data-tab="claims">Claims</button>
+                    <button class="tab-btn" data-tab="drug-groups">Drug Groups</button>
+                    <button class="tab-btn" data-tab="statuses">Statuses</button>
+                    <button class="tab-btn" data-tab="api-credentials">API Credentials</button>
+                    <button class="tab-btn" data-tab="enriched-data">Enriched Data</button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="claims-tab" class="tab-pane active">
+                        <div class="settings-section">
+                            <div class="section-header">
+                                <h2>Claims Configuration</h2>
+                                <p>Manage claim processing settings and workflows</p>
+                                <button class="btn btn-primary" id="add-claim-type">
+                                    <i class="fas fa-plus"></i> Add Claim Type
+                                </button>
+                            </div>
+
+                            <div class="claims-config">
+                                <div class="config-row">
+                                    <div class="config-item">
+                                        <label>Default Processing Time</label>
+                                        <select id="processing-time">
+                                            <option value="24">24 hours</option>
+                                            <option value="48">48 hours</option>
+                                            <option value="72">72 hours</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="config-item">
+                                        <label>Required Documentation</label>
+                                        <div class="documentation-list">
+                                            <div class="doc-item">
+                                                <span>Medical Records</span>
+                                                <button class="btn-remove"><i class="fas fa-times"></i></button>
+                                            </div>
+                                            <div class="doc-item">
+                                                <span>Insurance Verification</span>
+                                                <button class="btn-remove"><i class="fas fa-times"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="config-row">
+                                    <div class="config-item">
+                                        <label>Auto-approval Threshold</label>
+                                        <input type="number" id="threshold" value="1000" min="0">
+                                    </div>
+                                </div>
+
+                                <div class="config-row">
+                                    <div class="config-item">
+                                        <label>
+                                            <input type="checkbox" id="email-notifications" checked>
+                                            Send email notifications for claim updates
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary">Reset</button>
+                                    <button type="button" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Icons Page -->
+            <div id="icons-page" class="page">
+                <div class="page-header">
+                    <h1>Icon Management</h1>
+                    <p>Upload and manage system icons</p>
+                    <button class="btn btn-primary" id="add-icon">
+                        <i class="fas fa-plus"></i> Add Icons
+                    </button>
+                </div>
+
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>File Name</th>
+                                <th>Screen Reader Text</th>
+                                <th>Icon</th>
+                                <th>Edit/Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="icons-table-body">
+                            <tr class="empty-state">
+                                <td colspan="4">No items to display</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" disabled><i class="fas fa-angle-double-left"></i></button>
+                    <button class="page-btn" disabled><i class="fas fa-angle-left"></i></button>
+                    <span class="page-indicator">0</span>
+                    <button class="page-btn" disabled><i class="fas fa-angle-right"></i></button>
+                    <button class="page-btn" disabled><i class="fas fa-angle-double-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Claims Drug Groups Page -->
+            <div id="claims-drug-groups-page" class="page">
+                <div class="page-header">
+                    <h1>Claims Drug Groups</h1>
+                    <p>Manage drug group classifications for claims</p>
+                    <button class="btn btn-primary" id="add-drug-group">
+                        <i class="fas fa-plus"></i> Add Drug Group
+                    </button>
+                </div>
+
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Claims/Drug/Group Name</th>
+                                <th>Group Enabled</th>
+                                <th>Source Id</th>
+                                <th>Included Product NDC(s)</th>
+                                <th>Edit/Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="drug-groups-table-body">
+                            <tr class="empty-state">
+                                <td colspan="5">No items to display</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" disabled><i class="fas fa-angle-double-left"></i></button>
+                    <button class="page-btn" disabled><i class="fas fa-angle-left"></i></button>
+                    <span class="page-indicator">0</span>
+                    <button class="page-btn" disabled><i class="fas fa-angle-right"></i></button>
+                    <button class="page-btn" disabled><i class="fas fa-angle-double-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Statuses Page -->
+            <div id="statuses-page" class="page">
+                <div class="page-header">
+                    <h1>Status Management</h1>
+                    <p>Configure display statuses for the system</p>
+                </div>
+
+                <form class="status-form">
+                    <h3>New Display Status</h3>
+                    
+                    <div class="form-group">
+                        <label for="status-name">Name:</label>
+                        <input type="text" id="status-name" name="status-name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status-abbreviation">Abbreviation:</label>
+                        <input type="text" id="status-abbreviation" name="status-abbreviation">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+
+                <div class="status-list">
+                    <button class="btn btn-secondary" id="add-new-record">
+                        <i class="fas fa-plus"></i> Add new record
+                    </button>
+
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Display Status</th>
+                                    <th>Color</th>
+                                    <th>Sort</th>
+                                </tr>
+                            </thead>
+                            <tbody id="status-table-body">
+                                <tr class="empty-state">
+                                    <td colspan="3">No statuses configured</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enriched Data Page -->
+            <div id="enriched-data-page" class="page">
+                <div class="page-header">
+                    <h1>Enriched Data</h1>
+                    <p>View and manage enriched data records</p>
+                    <button class="btn btn-primary" id="add-enriched-data">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>File Name</th>
+                                <th>Edit/Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="enriched-data-table-body">
+                            <tr class="empty-state">
+                                <td colspan="3">No items to display</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" disabled><i class="fas fa-angle-double-left"></i></button>
+                    <button class="page-btn" disabled><i class="fas fa-angle-left"></i></button>
+                    <span class="page-indicator">0</span>
+                    <button class="page-btn" disabled><i class="fas fa-angle-right"></i></button>
+                    <button class="page-btn" disabled><i class="fas fa-angle-double-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Add/Edit Operations -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Item</h3>
+                <button class="modal-close" id="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/data.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
