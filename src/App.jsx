@@ -453,7 +453,16 @@ export default function App() {
       {/* Sidebar */}
       <div className="sidebar">
         <div className="sidebar-logo">
-          <img src="/mmit-logo.png" alt="MMIT - a norstella company" className="logo-image" />
+          <img 
+            src="/mmit-logo.png" 
+            alt="MMIT - a norstella company" 
+            className="logo-image"
+            onError={(e) => {
+              console.log('Logo image failed to load');
+              e.target.style.display = 'none';
+            }}
+            onLoad={() => console.log('Logo image loaded successfully')}
+          />
         </div>
         <nav className="sidebar-nav">
           <a href="#" 
