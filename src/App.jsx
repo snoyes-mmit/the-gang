@@ -555,11 +555,6 @@ export default function App() {
                     onClick={() => handleWorkflowStep(step.key)}
                   >
                     <div className="step-circle">
-                      {isCompleted ? (
-                        <i className="fas fa-check"></i>
-                      ) : (
-                        <span className="step-number">{step.step}</span>
-                      )}
                     </div>
                     {index < 7 && <div className="step-connector" />}
                   </div>

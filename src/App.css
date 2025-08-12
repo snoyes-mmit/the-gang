@@ -430,9 +430,9 @@ body {
 }
 
 .progress-step.completed .step-circle {
-    background: var(--success-color);
-    border-color: var(--success-color);
-    color: white;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
 }
 
 .progress-step.active .step-circle {
@@ -454,7 +454,7 @@ body {
 }
 
 .progress-step.completed .step-connector {
-    background: var(--success-color);
+    background: var(--primary-color);
 }
 
 .step-label {
@@ -473,7 +473,7 @@ body {
 }
 
 .progress-step.completed ~ .step-label {
-    color: var(--success-color);
+    color: var(--primary-color);
 }
 
 .progress-step:hover .step-circle {
