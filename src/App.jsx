@@ -532,18 +532,17 @@ export default function App() {
           
           <div className="progress-steps">
             {[
-              { key: 'clients', label: 'Client', step: 1 },
-              { key: 'api-credentials', label: 'API Credentials', step: 2 },
-              { key: 'manage-exclusions', label: 'Manage Exclusions', step: 3 },
-              { key: 'settings', label: 'Settings', step: 4 },
-              { key: 'icons', label: 'Icons', step: 5 },
-              { key: 'claims-drug-groups', label: 'Claims Drug Groups', step: 6 },
-              { key: 'statuses', label: 'Statuses', step: 7 },
-              { key: 'enriched-data', label: 'Enriched Data', step: 8 }
+              { key: 'api-credentials', label: 'API Credentials', step: 1 },
+              { key: 'manage-exclusions', label: 'Manage Exclusions', step: 2 },
+              { key: 'settings', label: 'Settings', step: 3 },
+              { key: 'icons', label: 'Icons', step: 4 },
+              { key: 'claims-drug-groups', label: 'Claims Drug Groups', step: 5 },
+              { key: 'statuses', label: 'Statuses', step: 6 },
+              { key: 'enriched-data', label: 'Enriched Data', step: 7 }
             ].map((step, index) => {
               const stepIndex = Object.keys({
-                'clients': 1, 'api-credentials': 2, 'manage-exclusions': 3, 'settings': 4,
-                'icons': 5, 'claims-drug-groups': 6, 'statuses': 7, 'enriched-data': 8
+                'api-credentials': 1, 'manage-exclusions': 2, 'settings': 3,
+                'icons': 4, 'claims-drug-groups': 5, 'statuses': 6, 'enriched-data': 7
               }).indexOf(currentWorkflowStep);
               const isCompleted = index < stepIndex;
               const isActive = step.key === currentWorkflowStep;
@@ -556,7 +555,7 @@ export default function App() {
                   >
                     <div className="step-circle">
                     </div>
-                    {index < 7 && <div className="step-connector" />}
+                    {index < 6 && <div className="step-connector" />}
                   </div>
                   <div className="step-label">{step.label}</div>
                 </div>
