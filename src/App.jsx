@@ -409,7 +409,7 @@ export default function App() {
         <div className="header-left">
           <div className="logo">
             <i className="fas fa-chart-line"></i>
-            <span>CRM Pro</span>
+            <span>Client Settings</span>
           </div>
         </div>
         
