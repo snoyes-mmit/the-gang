@@ -1,4 +1,45 @@
 
+:root[data-theme="dark"] {
+    --primary-color: #F4D03F;
+    --primary-hover: #F7DC6F;
+    --secondary-color: #2C3E50;
+    --success-color: #27AE60;
+    --error-color: #E74C3C;
+    --warning-color: #F39C12;
+    --accent-color: #F4D03F;
+    --background-color: #2C3E50;
+    --surface-color: #34495E;
+    --border-color: #566573;
+    --text-primary: #FFFFFF;
+    --text-secondary: #BDC3C7;
+    --sidebar-width: 240px;
+    --header-height: 64px;
+    --border-radius: 8px;
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="light"] {
+    --primary-color: #F4D03F;
+    --primary-hover: #F7DC6F;
+    --secondary-color: #2C3E50;
+    --success-color: #27AE60;
+    --error-color: #E74C3C;
+    --warning-color: #F39C12;
+    --accent-color: #F4D03F;
+    --background-color: #F8F9FA;
+    --surface-color: #FFFFFF;
+    --border-color: #E9ECEF;
+    --text-primary: #2C3E50;
+    --text-secondary: #6C757D;
+    --sidebar-width: 240px;
+    --header-height: 64px;
+    --border-radius: 8px;
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Default to dark theme */
 :root {
     --primary-color: #F4D03F;
     --primary-hover: #F7DC6F;
@@ -106,6 +147,29 @@ body {
 .menu-divider {
     color: var(--text-secondary);
     font-weight: 300;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 16px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background-color: var(--background-color);
+    color: var(--accent-color);
+    transform: rotate(15deg);
 }
 
 .notification-bell {
@@ -408,6 +472,8 @@ body {
     border-radius: var(--border-radius);
     font-size: 14px;
     transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--surface-color);
+    color: var(--text-primary);
 }
 
 .form-group input:focus,
@@ -521,13 +587,18 @@ body {
 
 /* Error Messages */
 .error-message {
-    background: #FEF2F2;
+    background: rgba(231, 76, 60, 0.1);
     color: var(--error-color);
     padding: 12px 16px;
     border-radius: var(--border-radius);
-    border: 1px solid #FECACA;
+    border: 1px solid rgba(231, 76, 60, 0.2);
     margin-bottom: 16px;
     font-size: 14px;
+}
+
+:root[data-theme="light"] .error-message {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
 }
 
 /* Settings Tabs */

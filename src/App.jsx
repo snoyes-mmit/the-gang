@@ -269,6 +269,10 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState('settings');
   const [currentWorkflowStep, setCurrentWorkflowStep] = useState('settings');
   const [currentTab, setCurrentTab] = useState('claims');
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    return saved ? saved === 'dark' : true; // Default to dark mode
+  });
   const [clients, setClients] = useState([]);
   const [filteredClients, setFilteredClients] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -293,6 +297,11 @@ export default function App() {
     setFilteredClients(filtered);
   }, [searchTerm, clients, dataManager]);
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+  }, [isDarkMode]);
+
   const loadInitialData = () => {
     setClients(dataManager.getClients());
     setApiCredentials(dataManager.getApiCredentials());
@@ -312,6 +321,11 @@ export default function App() {
     setModalTitle(title);
     setModalContent(content);
     setModalOpen(true);
+  };
+
+  const toggleTheme = () => {
+    setIsDarkMode(!isDarkMode);
+    showToast(`Switched to ${!isDarkMode ? 'dark' : 'light'} mode`, 'info');
   };
 
   const stepPageMap = {
@@ -425,6 +439,10 @@ export default function App() {
             <span className="menu-divider">|</span>
             <a href="#" className="menu-item logout" onClick={(e) => { e.preventDefault(); showToast('Logout functionality coming soon', 'info'); }}>Logout</a>
           </div>
+          
+          <button className="theme-toggle" onClick={toggleTheme} title={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}>
+            <i className={`fas ${isDarkMode ? 'fa-sun' : 'fa-moon'}`}></i>
+          </button>
           
           <div className="notification-bell">
             <i className="fas fa-bell"></i>
