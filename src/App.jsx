@@ -529,29 +529,6 @@ export default function App() {
       <main className="main-content">
         {/* Progress Bar Navigation */}
         <div className="progress-nav">
-          <div className="progress-header">
-            <h3>Setup Progress</h3>
-            <span className="progress-percentage">
-              {Math.round(((Object.keys({
-                'clients': 1, 'api-credentials': 2, 'manage-exclusions': 3, 'settings': 4,
-                'icons': 5, 'claims-drug-groups': 6, 'statuses': 7, 'enriched-data': 8
-              }).indexOf(currentWorkflowStep) + 1) / 8) * 100)}%
-            </span>
-          </div>
-          
-          <div className="progress-bar-container">
-            <div className="progress-bar">
-              <div 
-                className="progress-fill" 
-                style={{ 
-                  width: `${((Object.keys({
-                    'clients': 1, 'api-credentials': 2, 'manage-exclusions': 3, 'settings': 4,
-                    'icons': 5, 'claims-drug-groups': 6, 'statuses': 7, 'enriched-data': 8
-                  }).indexOf(currentWorkflowStep) + 1) / 8) * 100}%` 
-                }}
-              />
-            </div>
-          </div>
           
           <div className="progress-steps">
             {[
